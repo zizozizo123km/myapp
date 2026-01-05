@@ -1,0 +1,55 @@
+This configuration is designed for a modern TypeScript application (likely a frontend component due to the `DOM` and `jsx` settings), which utilizes project references to manage separate configurations (like backend Node scripts or build processes defined in `./tsconfig.node.json`).
+
+/**
+ * tsconfig.json for "تطبيق فيسبوك متطور" (Advanced Facebook Application)
+ *
+ * This configuration targets a modern environment (ESNext, DOM) and enforces strict TypeScript practices.
+ */
+{
+  "compilerOptions": {
+    /* Base Options */
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "lib": [
+      "ESNext",
+      "DOM"
+    ], /* MANDATORY: Includes modern JS features and Browser APIs */
+
+    /* Output and Directory */
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "jsx": "react-jsx",
+    "sourceMap": true,
+
+    /* Strict Type Checking */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictPropertyInitialization": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+
+    /* Module Interop and Imports */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    
+    /* Utility */
+    "skipLibCheck": true 
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "references": [
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ] /* MANDATORY: References configuration for Node-specific files (e.g., scripts or backend) */
+}
